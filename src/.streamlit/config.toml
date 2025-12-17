@@ -1,0 +1,279 @@
+[theme]
+# The theme that your custom theme inherits from.
+#
+# This can be one of the following:
+# - "light": Streamlit's default light theme.
+# - "dark" : Streamlit's default dark theme.
+# - A local file path to a TOML theme file: A local custom theme, like
+#   "themes/custom.toml".
+# - A URL to a TOML theme file: An externally hosted custom theme, like
+#   "https://example.com/theme.toml".
+#
+# A TOML theme file must contain a [theme] table with theme options.
+# Any theme options defined in the app's config.toml file will override
+# those defined in the TOML theme file.
+# base = "light"
+
+primaryColor = "#93b259"
+backgroundColor = "#fffbef"
+secondaryBackgroundColor = "#f8f5e4"
+textColor = "#5c6a72"
+
+# Red color used in the basic color palette.
+#
+# By default, this is #ff4b4b for the light theme and #ff2b2b for the
+# dark theme.
+
+
+
+# If `redColor` is provided, and `redBackgroundColor` isn't, then
+# `redBackgroundColor` will be derived from `redColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+redColor = "#f85552"
+
+# Orange color used in the basic color palette.
+#
+# By default, this is #ffa421 for the light theme and #ff8700 for the
+# dark theme.
+#
+# If `orangeColor` is provided, and `orangeBackgroundColor` isn't, then
+# `orangeBackgroundColor` will be derived from `orangeColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+orangeColor = "#f57d26"
+
+# Yellow color used in the basic color palette.
+#
+# By default, this is #faca2b for the light theme and #ffe312 for the
+# dark theme.
+#
+# If `yellowColor` is provided, and `yellowBackgroundColor` isn't, then
+# `yellowBackgroundColor` will be derived from `yellowColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+yellowColor = "#dfa000"
+
+# Blue color used in the basic color palette.
+#
+# By default, this is #1c83e1 for the light theme and #0068c9 for the
+# dark theme.
+#
+# If a `blueColor` is provided, and `blueBackgroundColor` isn't, then
+# `blueBackgroundColor` will be derived from `blueColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+blueColor = "#3a94c5"
+
+# Green color used in the basic color palette.
+#
+# By default, this is #21c354 for the light theme and #09ab3b for the
+# dark theme.
+#
+# If `greenColor` is provided, and `greenBackgroundColor` isn't, then
+# `greenBackgroundColor` will be derived from `greenColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+greenColor = "#93b259"
+
+# Violet color used in the basic color palette.
+#
+# By default, this is #803df5 for both the light and dark themes.
+#
+# If a `violetColor` is provided, and `violetBackgroundColor` isn't, then
+# `violetBackgroundColor` will be derived from `violetColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+violetColor = "#df69ba"
+
+# Gray color used in the basic color palette.
+#
+# By default, this is #a3a8b8 for the light theme and #555867 for the
+# dark theme.
+#
+# If `grayColor` is provided, and `grayBackgroundColor` isn't, then
+# `grayBackgroundColor` will be derived from `grayColor` using 10%
+# opacity for the light theme and 20% opacity for the dark theme.
+grayColor = "#939f91"
+
+redTextColor = "e66868"
+
+orangeTextColor = "#f57d26"
+
+# Yellow text color used for the basic color palette.
+#
+# If `yellowColor` is provided, this defaults to `yellowColor`, darkened
+# by 15% for the light theme and lightened by 15% for the dark theme.
+#
+# Otherwise, this is #926c05 for the light theme and #ffffc2 for the dark
+# theme.
+yellowTextColor = "#dfa000"
+
+# Blue text color used for the basic color palette.
+#
+# If `blueColor` is provided, this defaults to `blueColor`, darkened by
+# 15% for the light theme and lightened by 15% for the dark theme.
+#
+# Otherwise, this is #0054a3 for the light theme and #3d9df3 for the dark
+# theme.
+blueTextColor = "#3a94c5"
+
+# Green text color used for the basic color palette.
+#
+# If `greenColor` is provided, this defaults to `greenColor`, darkened by
+# 15% for the light theme and lightened by 15% for the dark theme.
+#
+# Otherwise, this is #158237 for the light theme and #5ce488 for the dark
+# theme.
+greenTextColor = "#93b259"
+
+# Violet text color used for the basic color palette.
+#
+# If `violetColor` is provided, this defaults to `violetColor`, darkened
+# by 15% for the light theme and lightened by 15% for the dark theme.
+#
+# Otherwise, this is #583f84 for the light theme and #b27eff for the dark
+# theme.
+violetTextColor = "#df69ba"
+
+# Gray text color used for the basic color palette.
+#
+# If `grayColor` is provided, this defaults to `grayColor`, darkened by
+# 15% for the light theme and lightened by 15% for the dark theme.
+#
+# Otherwise, this is #31333f with 60% opacity for the light theme and
+# #fafafa with 60% opacity for the dark theme.
+grayTextColor = "#939f91"
+
+
+# Background color used for code blocks.
+codeBackgroundColor = "#e8e5d5"
+
+# font =
+
+
+### // UNTOUCH
+
+
+
+# The radius used as basis for the corners of most UI elements.
+#
+# This can be one of the following:
+# - "none"
+# - "small"
+# - "medium"
+# - "large"
+# - "full"
+# - The number in pixels or rem.
+#
+# For example, you can use "10px", "0.5rem", or "2rem". To follow best
+# practices, use rem instead of pixels when specifying a numeric size.
+# baseRadius =
+
+# The radius used as basis for the corners of buttons.
+#
+# This can be one of the following:
+# - "none"
+# - "small"
+# - "medium"
+# - "large"
+# - "full"
+# - The number in pixels or rem.
+#
+# For example, you can use "10px", "0.5rem", or "2rem". To follow best
+# practices, use rem instead of pixels when specifying a numeric size.
+#
+# If this isn't set, Streamlit uses `theme.baseRadius` instead.
+# buttonRadius =
+
+# The color of the border around elements.
+# borderColor =
+
+# The color of the border around dataframes and tables.
+#
+# If this isn't set, Streamlit uses `theme.borderColor` instead.
+# dataframeBorderColor =
+
+# The background color of the dataframe's header.
+#
+# This color applies to all non-interior cells of the dataframe. This
+# includes the header row, the row-selection column (if present), and
+# the bottom row of data editors with a dynamic number of rows. If this
+# isn't set, Streamlit uses a mix of `theme.backgroundColor` and
+# `theme.secondaryBackgroundColor`.
+# dataframeHeaderBackgroundColor =
+
+# Whether to show a border around input widgets.
+# showWidgetBorder = true
+#
+# Whether to show a vertical separator between the sidebar and the main
+# content area.
+# showSidebarBorder = true
+
+# An array of colors to use for categorical chart data.
+#
+# This is a list of one or more color strings which are applied in order
+# to categorical data. These colors apply to Plotly, Altair, and
+# Vega-Lite charts.
+#
+# Invalid colors are skipped, and colors repeat cyclically if there are
+# more categories than colors. If no chart categorical colors are set,
+# Streamlit uses a default set of colors.
+#
+# For light themes, the following colors are the default:
+# [
+#     "#0068c9", # blue80
+#     "#83c9ff", # blue40
+#     "#ff2b2b", # red80
+#     "#ffabab", # red40
+#     "#29b09d", # blueGreen80
+#     "#7defa1", # green40
+#     "#ff8700", # orange80
+#     "#ffd16a", # orange50
+#     "#6d3fc0", # purple80
+#     "#d5dae5", # gray40
+# ]
+# For dark themes, the following colors are the default:
+# [
+#     "#83c9ff", # blue40
+#     "#0068c9", # blue80
+#     "#ffabab", # red40
+#     "#ff2b2b", # red80
+#     "#7defa1", # green40
+#     "#29b09d", # blueGreen80
+#     "#ffd16a", # orange50
+#     "#ff8700", # orange80
+#     "#6d3fc0", # purple80
+#     "#d5dae5", # gray40
+# ]
+chartCategoricalColors =["#f85552","#f57d26","#dfa000","#3a94c5","#93b259","#df69ba","#939f91",]
+
+# An array of ten colors to use for sequential or continuous chart data.
+#
+# The ten colors create a gradient color scale. These colors apply to
+# Plotly, Altair, and Vega-Lite charts.
+#
+# Invalid color strings are skipped. If there are not exactly ten
+# valid colors specified, Streamlit uses a default set of colors.
+#
+# For light themes, the following colors are the default:
+# [
+#     "#e4f5ff", #blue10
+#     "#c7ebff", #blue20
+#     "#a6dcff", #blue30
+#     "#83c9ff", #blue40
+#     "#60b4ff", #blue50
+#     "#3d9df3", #blue60
+#     "#1c83e1", #blue70
+#     "#0068c9", #blue80
+#     "#0054a3", #blue90
+#     "#004280", #blue100
+# ]
+# For dark themes, the following colors are the default:
+# [
+#     "#004280", #blue100
+#     "#0054a3", #blue90
+#     "#0068c9", #blue80
+#     "#1c83e1", #blue70
+#     "#3d9df3", #blue60
+#     "#60b4ff", #blue50
+#     "#83c9ff", #blue40
+#     "#a6dcff", #blue30
+#     "#c7ebff", #blue20
+#     "#e4f5ff", #blue10
+# ]
+chartSequentialColors =["#f85552","#f57d26","#dfa000","#3a94c5","#93b259","#df69ba","#939f91",]
