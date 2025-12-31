@@ -1,2 +1,3 @@
 mainenv/
 src/__pycache__/
+src/data.csv

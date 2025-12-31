@@ -1,8 +1,5 @@
 # Apa Saja Yang Dapat Dilakukan Dengan Data Tersebut
 ## Page 1
-f. jenis pbm
-f. bulan
-
 - [x] 1. Tren Barang yang Paling Sering Datang serta kaitannya pada bulan
 - [x] 2. Tren Kapal Apa saja yang paling sering datang serta kaitannya dengan bulan apa
 - [x] 3. Bar Chart Kemasan Barang
@@ -10,15 +7,11 @@ f. bulan
 - [x] 5. Piechart untuk jamrud selatan dan jamrud utara
 
 ## Page 2
-banyak....
-f. Per kapal / per tertagih
-f.
-
 - [x] 1. Hasil Cluster berdasarkan jumlah produksi (baik untuk m3 dan ton) [dalam bentuk bar chart]
-- [ ] 2. Segmentasi Pelanggan Berdasarkan POL -> POD
+- [x] 2. Segmentasi Pelanggan Berdasarkan POL -> POD
 3. Prediksi seberapa kuat suatu kapal / perusahaan untuk terus melakukan itu lagi
-4. Customer Lifetime baik lama dan juga frekuensinya
-5. Forecasting berdasarkan produksi untuk per produksi
+- [x] 4. Customer Lifetime baik lama dan juga frekuensinya
+- [x] 5. Forecasting berdasarkan produksi untuk per produksi
 
 ---
 
@@ -47,6 +40,7 @@ pada waktu - waktu tertentu serta muatan apa yang kemungkinan akan ia bawa.
 
 hal ini diharapkan untuk dapat memberikan insight berupa pemersiapan bagi pihak bongkar muat
 dalam menangani kapal - kapal tersebut
+x
 
 cara untuk menghitung ini mungkin adalah sebagai berikut:
 1. memisahkan data - data berdasarkan bulannya

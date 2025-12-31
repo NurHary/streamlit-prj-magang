@@ -37,12 +37,9 @@ def production_clust_data():
 
     categorical_data_clust = data_clust.select_dtypes(include=["object"]).columns
 
-    label_encoders1 = {}
-
     for col in categorical_data_clust:
         le = LabelEncoder()
         data_clust[col] = le.fit_transform(data_clust[col].astype(str))
-        label_encoders1[col] = le
 
     X = data_clust
     scaler = StandardScaler()
@@ -53,9 +50,43 @@ def production_clust_data():
     ACDC = AgglomerativeClustering(n_clusters=5)
     yhat_AC = ACDC.fit_predict(x_scale)
 
-    x_scale["Clusters"] = yhat_AC
-    df["Clusters"] = yhat_AC
+    x_scale["CLUSTERS"] = yhat_AC
+    df["CLUSTERS"] = yhat_AC
     return df
+
+
+# Lanjutan dari production_clust_data(), tapi return deskripsi dari perusahaan tersebut berdasarkan total clusternya
+def deskripsi_cluster(slicer_perusahaan, slicer_tahun: int) -> str:
+    data = production_clust_data()
+    data = data[["TAHUN", "NAMA TERTAGIH", "CLUSTERS", "COUNT"]]
+
+    data = data[(data["NAMA TERTAGIH"] == slicer_perusahaan)]
+    data = data[(data["TAHUN"] == slicer_tahun)]
+    data = data.drop(columns=["TAHUN", "NAMA TERTAGIH"])
+
+    dataret = {"CLUSTERS": [], "COUNT": []}
+
+    for i in data["CLUSTERS"].unique():
+        dataret["CLUSTERS"].append(i)
+        dataret["COUNT"].append(len(data[(data["CLUSTERS"] == i)]))
+
+    dataret = pd.DataFrame(dataret)
+    dataret = dataret.nlargest(1, columns="COUNT")
+    dataret = dataret.reset_index()
+    print()
+    match dataret["CLUSTERS"][0]:
+        case 0:
+            return "PERUSAHAAN DAPAT DIGOLONGKAN SEBAGAI PERUSAHAAN DENGAN TINGKAT PRODUKSI YANG DI ANTARA RENDAH KE MENENGAH"
+        case 1:
+            return "PERUSAHAAN DAPAT DIGOLONGKAN SEBAGAI PERUSAHAAN DENGAN TINGKAT PRODUKSI YANG DI ANTARA RENDAH KE ATAS"
+        case 2:
+            return "PERUSAHAAN DAPAT DIGOLONGKAN SEBAGAI PERUSAHAAN DENGAN TINGKAT PRODUKSI YANG RENDAH"
+        case 3:
+            return "PERUSAHAAN DAPAT DIGOLONGKAN SEBAGAI PERUSAHAAN DENGAN TINGKAT PRODUKSI YANG TERTINGGI DIANTARA PERUSAHAAN LAINNYA"
+        case 4:
+            return "PERUSAHAAN DAPAT DIGOLONGKAN SEBAGAI PERUSAHAAN DENGAN TINGKAT PRODUKSI YANG BERADA DI TENGAH DIANTARA PERUSAHAAN LAINNYA"
+        case _:
+            return "ERROR"
 
 
 # Fungsi untuk return data dalam format keaktivan suatu perusahaan dalam satu tahun
@@ -98,12 +129,14 @@ def polpod(slicer_perusahaan, slicer_tahun: int):
 
     # // Return POL->POD yang paling tinggi itu sendiri (2 saja mungkin)
     data["POLPOD"] = data["POL"] + " - " + data["POD"]
-    data = data.drop(columns=["POL", "POD"])
     data = data.groupby("POLPOD", as_index=False).sum()
     dataret = data.nlargest(2, columns="COUNT")
+    dataret = dataret.reset_index()
     total = data["COUNT"].sum()
     return (dataret, total)
 
+
+# def
 
 if __name__ == "__main__":
     # data = data_after.clear_data()
@@ -112,6 +145,8 @@ if __name__ == "__main__":
     # data2 = data[(data["POL"] == "TANJUNG PERAK") & (data["POD"] == "TANJUNG PERAK")]
     # print(len(data1))
     # print(len(data2))
-    (dat, tot) = polpod("PT MITRA SEJATI TRANSPORT", 2023)
-    print(dat)
-    print(tot)
+
+    # (dat, tot) = polpod("PT MITRA SEJATI TRANSPORT", 2023)
+    # print(dat["POLPOD"][0])
+    # print(tot)
+    deskripsi_cluster("PT MITRA SEJATI TRANSPORT", 2023)
